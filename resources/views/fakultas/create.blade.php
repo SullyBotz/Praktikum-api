@@ -1,0 +1,47 @@
+@extends('layout.app')
+@section('content')
+
+
+
+
+<!-- Page Heading -->
+<h1 class="h3 mb-2 text-gray-800">Daftar Fakultas</h1>
+
+<!-- DataTales Example -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Data Fakultas</h6>
+    </div>
+    <div class="card-body">
+       <form action="{{route('fakultas.post')}}" method='post'>
+       @csrf
+  <div class="form-group">
+    <label for="exampleFormControlInput1">Nama Fakultas</label>
+    <input type="text" class="form-control" id="nama_fakultas" name="nama_fakultas" placeholder="nama fakultas anda">
+
+    @error('nama_fakultas')
+    <small class='text-danger'>{{$message}}</small>
+    @enderror
+
+    
+  </div>
+
+  <div class="form-group">
+    <label for="exampleFormControlInput1">kode Fakultas</label>
+    <input type="text" class="form-control" id="kode_fakultas" name="kode_fakultas" placeholder="kode fakultas anda">
+
+    @error('kode_fakultas')
+    <small class='text-danger'>{{$message}}</small>
+    @enderror
+
+  </div>
+
+  <div class="form-group">
+    <button type='submit' class='btn btn-primary'>Tambah</button>
+  </div>
+    </div>
+</div>
+
+
+
+@endsection

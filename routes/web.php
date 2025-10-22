@@ -6,6 +6,7 @@ use App\Http\Controllers\DataController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\FakultasController;
 
 /*
 |--------------------------------------------------------------------------
@@ -34,3 +35,9 @@ Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::get('/register', [RegisterController::class, 'create'])->name('auth.register');
 Route::post('/register', [RegisterController::class, 'store'])->name('auth.register.store');
+
+Route::get('/fakultas', function () {
+    return view('fakultas.index');
+})->middleware('auth');
+Route::get('/create', [FakultasController::class, 'create'])->name('fakultas.create');
+Route::post('/store', [FakultasController::class, 'store'])->name('fakultas.store');
