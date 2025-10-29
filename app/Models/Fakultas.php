@@ -11,6 +11,12 @@ class Fakultas extends Model
 
     protected $fillable = [
         'nama_fakultas',
-        'kode_ fakultas'
+        'kode_fakultas',
     ];
+
+    public function prodis()
+{
+    return $this->hasMany(Prodi::class, 'fakultas_id');
+}
+
 }

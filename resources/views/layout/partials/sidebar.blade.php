@@ -36,6 +36,12 @@
                     <span>Fakultas</span></a>
             </li>
 
+            <li class="nav-item active">
+                <a class="nav-link" href="prodi">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>Prodi</span></a>
+            </li>
+
             <!-- Sidebar Message -->
             <div class="sidebar-card d-none d-lg-flex">
                 <img class="sidebar-card-illustration mb-2" src="storage/img/undraw_rocket.svg" alt="...">

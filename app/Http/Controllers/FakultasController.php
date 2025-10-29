@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use App\Models\Fakultas;
 use Illuminate\Http\Request;
+use App\Models\Prodi;
 
 class FakultasController extends Controller
 {
@@ -11,8 +12,8 @@ class FakultasController extends Controller
      */
     public function index()
     {
-        $fakultas = Fakultas::all();
-        return view('fakultas.index', compact('fakultas'));
+        $fakultas = Fakultas::with('prodis')->get();
+    return view('fakultas.index', compact('fakultas'));
     }
 
     /**
@@ -20,25 +21,34 @@ class FakultasController extends Controller
      */
     public function create()
     {
-        $fakultas = Fakultas::all();
-        return view('fakultas.create', compact('fakultas'));
+        $prodis = Prodi::all();
+        return view('fakultas.create', compact('prodis'));
     }
 
     /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-    {
-        $validate = $request->validate([
-            'nama_fakultas' => "required|max:50",
-            'kode_fakultas' => "required",
-        ]);
-        $fakultas = Fakultas::create([
+{
+    $request->validate([
+        'nama_fakultas' => 'required|string|max:255',
+        'kode_fakultas' => 'required|string|max:20|unique:fakultas,kode_fakultas',
+    ]);
+
+    // Simpan fakultas saja, bukan prodi
+    $fakultas = Fakultas::create([
         'nama_fakultas' => $request->nama_fakultas,
         'kode_fakultas' => $request->kode_fakultas,
-       ] );
+    ]);
 
-       return redirect()->route('fakultas.index');
+    // Jika kamu ingin simpan hubungan fakultas dengan prodi (opsional)
+    // Misal 1 fakultas bisa punya banyak prodi (relasi hasMany)
+    // Maka tambahkan pada tabel prodis:
+    Prodi::where('id', $request->nama_prodi)->update([
+        'fakultas_id' => $fakultas->id
+    ]);
+
+    return redirect()->route('fakultas.index');
     }
 
     /**
@@ -52,24 +62,32 @@ class FakultasController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
-    {
-        //
-    }
+    public function edit($id)
+{
+    $fakultas = Fakultas::findOrFail($id);
+    return view('fakultas.edit', compact('fakultas'));
+}
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
+public function update(Request $request, $id)
+{
+    $request->validate([
+        'nama_fakultas' => 'required',
+        'kode_fakultas' => 'required',
+    ]);
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
-    }
+    $fakultas = Fakultas::findOrFail($id);
+    $fakultas->update([
+        'nama_fakultas' => $request->nama_fakultas,
+        'kode_fakultas' => $request->kode_fakultas,
+    ]);
+
+    return redirect()->route('fakultas.index')->with('success', 'Data fakultas berhasil diperbarui.');
+}
+
+public function destroy($id)
+{
+    Fakultas::findOrFail($id)->delete();
+    return redirect()->route('fakultas.index')->with('success', 'Data fakultas berhasil dihapus.');
+}
+
 }
